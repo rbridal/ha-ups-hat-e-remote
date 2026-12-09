@@ -28,7 +28,11 @@ from .coordinator import RemoteUpsCoordinator
 
 RECHARGE_THRESHOLD = 95
 AC_PRESENT_MV = 1000
-DISCHARGE_CURRENT_MA = -10
+# Battery current (mA) at or below this counts as discharging.
+# With the adapter present (about 19.5-19.9 V) the reading drifts to
+# about -10 to -24 mA. Real outages discharge at about 160-200 mA with
+# the adapter absent, so -50 mA sits in the gap and avoids false on_battery.
+DISCHARGE_CURRENT_MA = -50
 SYSTEM_STATE_OPTIONS = ("ok", "recharging", "on_battery", "low_battery")
 
 
